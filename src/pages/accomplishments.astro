@@ -8,14 +8,43 @@ import { accomplishments, site } from "../data/site";
   <main>
     <PageHero eyebrow="Accomplishments" title="Milestones and documented progress" text="Timeline-style page para madaling makita ang mga natapos, na-improve, at na-organize over time." />
     <section class="section">
-      <div class="timeline">
+      <div class="section-heading">
+        <p class="eyebrow">Progress Timeline</p>
+        <h2>Mga milestone na nagpapakita ng tuloy-tuloy na community work.</h2>
+      </div>
+      <div class="achievement-timeline">
         {accomplishments.map((item) => (
-          <article>
-            <span>{item.year}</span>
-            <h2>{item.title}</h2>
-            <p>{item.detail}</p>
+          <article class="achievement-item">
+            <div class="achievement-year">{item.year}</div>
+            <div class="achievement-card">
+              <div class="timeline-card-top">
+                <p class="meta">Milestone</p>
+                <span class="timeline-status">Documented</span>
+              </div>
+              <div class="timeline-card-body">
+                <div class="timeline-copy">
+                  <h2>{item.title}</h2>
+                  <p>{item.detail}</p>
+                </div>
+                <figure class="timeline-photo achievement-photo" aria-label={`Placeholder photo for ${item.title}`}>
+                  <span>{item.year}</span>
+                </figure>
+              </div>
+            </div>
           </article>
         ))}
+      </div>
+      <div class="achievement-summary">
+        <article>
+          <span>Focus</span>
+          <strong>Organized service</strong>
+          <p>Mas malinaw na documentation, mas madaling makita ang ginawa, at mas madaling idagdag ang susunod na milestones.</p>
+        </article>
+        <article>
+          <span>Style</span>
+          <strong>Evidence-first</strong>
+          <p>Kapag may final photos, dates, at actual counts na, puwede itong gawing stronger public-service record.</p>
+        </article>
       </div>
     </section>
   </main>

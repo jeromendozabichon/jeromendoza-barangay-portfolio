@@ -1,6 +1,5 @@
 ---
 import PageHero from "../components/PageHero.astro";
-import ProjectCard from "../components/ProjectCard.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { projects, site } from "../data/site";
 ---
@@ -9,8 +8,34 @@ import { projects, site } from "../data/site";
   <main>
     <PageHero eyebrow="Projects" title="Barangay projects and community initiatives" text="Mga placeholder project cards muna. Kapag may real photos and details na, dito natin ipapasok ang final descriptions at impact." />
     <section class="section">
-      <div class="project-grid">
-        {projects.map((project, index) => <ProjectCard project={project} index={index} />)}
+      <div class="section-heading">
+        <p class="eyebrow">Project Timeline</p>
+        <h2>Mga programa at initiatives, nakaayos ayon sa taon at impact.</h2>
+      </div>
+      <div class="project-timeline">
+        {projects.map((project, index) => (
+          <article class="project-timeline-item">
+            <div class="timeline-marker">
+              <span>{project.year}</span>
+            </div>
+            <div class="project-timeline-card">
+              <div class="timeline-card-top">
+                <p class="meta">{String(index + 1).padStart(2, "0")} · {project.category}</p>
+                <span class="timeline-status">Community work</span>
+              </div>
+              <div class="timeline-card-body">
+                <div class="timeline-copy">
+                  <h2>{project.title}</h2>
+                  <p>{project.summary}</p>
+                  <strong>{project.impact}</strong>
+                </div>
+                <figure class="timeline-photo" aria-label={`Placeholder photo for ${project.title}`}>
+                  <span>{project.category}</span>
+                </figure>
+              </div>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   </main>

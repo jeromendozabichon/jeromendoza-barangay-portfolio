@@ -1,13 +1,14 @@
 export const site = {
   name: "Jerome Mendoza",
   eyebrow: "Public-Service Portfolio",
-  role: "Lingkod Barangay 743",
+  role: "Lingkod Barangay 743 Zone 80",
   tagline: "Tahimik pero tuloy-tuloy na serbisyo para sa mas maayos, ligtas, at aktibong komunidad.",
   description:
     "Isang responsive public-service portfolio na nagpapakita ng mga proyekto, kwento, accomplishments, interests, at community work.",
-  email: "hello@example.com",
-  phone: "+63 900 000 0000",
-  facebook: "https://facebook.com/"
+  email: "jcm19251004@gmail.com",
+  phone: "+63 917 456 9879",
+  facebook: "https://www.facebook.com/jeromendoza",
+  messenger: "https://m.me/jeromendoza"
 };
 
 export const stats = [
@@ -86,12 +87,48 @@ export const accomplishments = [
 ];
 
 export const interests = [
-  "Community organizing",
-  "Youth sports",
-  "Clean and safe streets",
-  "Health and wellness activities",
-  "Practical livelihood programs",
-  "Local history and neighborhood stories"
+  {
+    title: "Community Organizing",
+    image: "/images/interests/community-organizing.png",
+    alt: "Community organizing activity artwork",
+    description:
+      "I enjoy joining and supporting activities that bring people together. Kahit simpleng clean-up, outreach, o community events, naniniwala ako na mas maganda ang samahan kapag magkakakilala at nagtutulungan ang mga magkakapitbahay."
+  },
+  {
+    title: "Youth Sports",
+    image: "/images/interests/youth-sports.png",
+    alt: "Youth sports activity artwork",
+    description:
+      "Isa ako sa naniniwalang malaking bagay ang sports para sa kabataan. Bukod sa exercise, natututo sila ng discipline, teamwork, at respeto sa iba. Sana mas marami pang activities na pwedeng salihan ng mga bata at kabataan."
+  },
+  {
+    title: "Clean and Safe Streets",
+    image: "/images/interests/clean-safe-streets.png",
+    alt: "Clean and safe streets artwork",
+    description:
+      "Mas masarap tumira sa barangay na malinis at maayos. Simpleng pagtatapon ng basura sa tamang lugar, pakikiisa sa clean-up drives, at pag-aalaga sa paligid natin ay malaking tulong para sa buong komunidad."
+  },
+  {
+    title: "Health and Wellness Activities",
+    image: "/images/interests/health-wellness.png",
+    alt: "Health and wellness activity artwork",
+    description:
+      "Importante sa akin ang kalusugan. I like supporting activities like medical missions, blood donation drives, at health seminars dahil maraming residente ang nakikinabang sa mga simpleng ganitong programa."
+  },
+  {
+    title: "Practical Livelihood Programs",
+    image: "/images/interests/livelihood-programs.png",
+    alt: "Practical livelihood program artwork",
+    description:
+      "Hindi lahat ng tulong kailangang pera. Minsan sapat na ang mabigyan ng bagong kaalaman o skills na pwedeng pagkakitaan. I hope mas marami pang ganitong opportunities para sa mga residente."
+  },
+  {
+    title: "Local History and Neighborhood Stories",
+    image: "/images/interests/local-history.png",
+    alt: "Local history and neighborhood stories artwork",
+    description:
+      "Nakakatuwang marinig ang mga kuwento ng mga matatagal nang residente at kung paano nabuo ang ating barangay. I think mahalagang maipasa rin ang mga kuwentong ito sa susunod na henerasyon para mas makilala nila ang ating komunidad."
+  }
 ];
 
 export const gallery = [

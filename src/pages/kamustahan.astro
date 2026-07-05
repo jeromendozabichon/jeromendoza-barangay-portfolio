@@ -1,0 +1,30 @@
+---
+import PageHero from "../components/PageHero.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+
+const formUrl = "https://docs.google.com/forms/d/e/1FAIpQLSerbEhLyIh89zFgNu2gnCJ8niJk67r23PjzCGF3AQMl4nNhCA/viewform?usp=publish-editor";
+const formEmbedUrl = "https://docs.google.com/forms/d/e/1FAIpQLSerbEhLyIh89zFgNu2gnCJ8niJk67r23PjzCGF3AQMl4nNhCA/viewform?embedded=true";
+---
+
+<BaseLayout title={`Kamustahan | ${site.name}`}>
+  <main class="survey-page">
+    <PageHero eyebrow="Kamustahan" title="Ano ang kwento ng ating komunidad?" text="Isang maikling resident survey para makalikom ng opinyon, mungkahi, at pananaw mula sa Barangay 743 Zone 80." />
+
+    <section class="section survey-section">
+      <div class="survey-toolbar">
+        <p>Kung hindi agad lumabas ang form, pwede rin itong buksan sa bagong tab.</p>
+        <a class="survey-link" href={formUrl} target="_blank" rel="noreferrer">Open form in new tab</a>
+      </div>
+      <div class="survey-frame" aria-label="Barangay 743 resident survey form">
+        <iframe
+          title="Barangay 743 Resident Survey"
+          src={formEmbedUrl}
+          loading="lazy"
+        >
+          Loading...
+        </iframe>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

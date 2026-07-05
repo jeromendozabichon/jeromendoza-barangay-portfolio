@@ -1,14 +1,15 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import LogoMark from "../components/LogoMark.astro";
 import ProjectCard from "../components/ProjectCard.astro";
-import { accomplishments, projects, site, stats } from "../data/site";
+import { projects, site, stats } from "../data/site";
 
 const featuredProjects = projects.slice(0, 3);
 const explore = [
   { href: "/profile", title: "Profile", text: "Kilalanin ang kwento, values, at public-service journey." },
   { href: "/projects", title: "Projects", text: "Tingnan ang barangay programs at community initiatives." },
-  { href: "/accomplishments", title: "Accomplishments", text: "Mga milestones, improvements, at documented wins." },
   { href: "/interests", title: "Interests", text: "Personal side, advocacies, at mga bagay na pinapahalagahan." },
+  { href: "/kamustahan", title: "Kamustahan", text: "Sagutan ang resident survey para sa opinyon, mungkahi, at pananaw." },
   { href: "/gallery", title: "Gallery", text: "Visual snapshots ng activities at community moments." },
   { href: "/contact", title: "Contact", text: "Social links at public contact details." }
 ];
@@ -19,31 +20,39 @@ const explore = [
     <section class="landing-hero">
       <img src="/images/barangay-hero.jpg" alt="Warm barangay street scene placeholder" loading="eager" />
       <div class="hero-overlay"></div>
-      <div class="hero-content">
-        <p class="eyebrow">{site.eyebrow}</p>
-        <h1>{site.name}</h1>
-        <p class="hero-role">{site.role}</p>
-        <p class="hero-copy">{site.tagline}</p>
-        <div class="hero-actions">
-          <a class="button primary" href="/projects">Tingnan ang Projects</a>
-          <a class="button secondary" href="/profile">Kilalanin Siya</a>
+      <div class="hero-inner">
+        <div class="hero-content">
+          <p class="eyebrow">{site.eyebrow}</p>
+          <h1 class="hero-name">{site.name}</h1>
+          <p class="hero-role">{site.role}</p>
+          <p class="hero-copy">{site.tagline}</p>
+          <div class="hero-actions">
+            <a class="button primary" href="/projects">Tingnan ang Projects</a>
+            <a class="button secondary" href="/profile">Kilalanin Siya</a>
+          </div>
         </div>
-      </div>
-    </section>
 
-    <section class="stats-band" aria-label="Community impact summary">
-      {stats.map((item) => (
-        <div>
-          <strong>{item.value}</strong>
-          <span>{item.label}</span>
-        </div>
-      ))}
+        <aside class="hero-stats-panel" aria-label="Community impact summary">
+          <div class="hero-stats-heading">
+            <LogoMark />
+            <p class="hero-stats-label">Community snapshot</p>
+          </div>
+          <div class="stats-band">
+            {stats.map((item) => (
+              <div>
+                <strong>{item.value}</strong>
+                <span>{item.label}</span>
+              </div>
+            ))}
+          </div>
+        </aside>
+      </div>
     </section>
 
     <section class="section split-intro">
       <div>
         <p class="eyebrow">Serbisyo, hindi ingay</p>
-        <h2>Isang portfolio ng trabaho, kwento, at malasakit sa Barangay 743.</h2>
+        <h2>Isang portfolio ng trabaho, kwento, at malasakit sa Barangay 743 Zone 80.</h2>
       </div>
       <p>
         Placeholder muna ang laman habang kinukumpleto ang tunay na photos at detalye. Ang goal ng site:
@@ -59,22 +68,6 @@ const explore = [
       </div>
       <div class="project-grid featured">
         {featuredProjects.map((project, index) => <ProjectCard project={project} index={index} />)}
-      </div>
-    </section>
-
-    <section class="section dark-section">
-      <div class="section-heading">
-        <p class="eyebrow">Latest Milestones</p>
-        <h2>Accomplishments na madaling i-update habang nadadagdagan ang records.</h2>
-      </div>
-      <div class="timeline compact">
-        {accomplishments.slice(0, 3).map((item) => (
-          <article>
-            <span>{item.year}</span>
-            <h3>{item.title}</h3>
-            <p>{item.detail}</p>
-          </article>
-        ))}
       </div>
     </section>
 

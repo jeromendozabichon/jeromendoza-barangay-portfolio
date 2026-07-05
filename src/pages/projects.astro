@@ -1,0 +1,17 @@
+---
+import PageHero from "../components/PageHero.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { projects, site } from "../data/site";
+---
+
+<BaseLayout title={`Projects | ${site.name}`}>
+  <main>
+    <PageHero eyebrow="Projects" title="Barangay projects and community initiatives" text="Mga placeholder project cards muna. Kapag may real photos and details na, dito natin ipapasok ang final descriptions at impact." />
+    <section class="section">
+      <div class="project-grid">
+        {projects.map((project, index) => <ProjectCard project={project} index={index} />)}
+      </div>
+    </section>
+  </main>
+</BaseLayout>

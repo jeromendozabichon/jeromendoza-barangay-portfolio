@@ -1,0 +1,22 @@
+---
+import PageHero from "../components/PageHero.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { interests, site } from "../data/site";
+---
+
+<BaseLayout title={`Interests | ${site.name}`}>
+  <main>
+    <PageHero eyebrow="Interests" title="The personal side of public service" text="Mga bagay na pinapahalagahan niya sa labas ng formal project lists: advocacy, hobbies, at community interests." />
+    <section class="section">
+      <div class="interest-grid">
+        {interests.map((item) => (
+          <article>
+            <span></span>
+            <h2>{item}</h2>
+            <p>Placeholder description for this interest. Maaari itong palitan ng short personal note or story.</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
+</BaseLayout>

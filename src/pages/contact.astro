@@ -1,0 +1,22 @@
+---
+import PageHero from "../components/PageHero.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+---
+
+<BaseLayout title={`Contact | ${site.name}`}>
+  <main>
+    <PageHero eyebrow="Contact" title="Reach out and connect" text="Public contact details and social links. Placeholder muna habang wala pang final approved contact information." />
+    <section class="section contact-layout">
+      <article>
+        <h2>Public Contact</h2>
+        <p>For inquiries, project documentation, or community coordination, update these details with approved public information.</p>
+      </article>
+      <div class="contact-list">
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a href={`tel:${site.phone.replaceAll(" ", "")}`}>{site.phone}</a>
+        <a href={site.facebook}>Facebook Page</a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

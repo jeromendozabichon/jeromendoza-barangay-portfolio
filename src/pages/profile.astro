@@ -1,0 +1,32 @@
+---
+import PageHero from "../components/PageHero.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+---
+
+<BaseLayout title={`Profile | ${site.name}`}>
+  <main>
+    <PageHero eyebrow="Profile" title="Kilalanin si Jerome Mendoza" text="Isang maikling kwento tungkol sa background, values, at dahilan kung bakit mahalaga ang community service." />
+    <section class="section content-grid">
+      <article class="story-panel">
+        <h2>Brief Story</h2>
+        <p>
+          Lumaki at nakisalamuha sa komunidad na may simpleng paniniwala: mas gumagaan ang buhay kapag may taong
+          marunong makinig, umaksyon, at bumalik sa tao pagkatapos ng usapan.
+        </p>
+        <p>
+          Placeholder text muna ito habang kinukumpleto ang tunay na bio. Dito ilalagay ang personal journey,
+          public-service experience, at mga importanteng pangyayari na humubog sa kanya.
+        </p>
+      </article>
+      <aside class="fact-panel">
+        <h2>Profile Snapshot</h2>
+        <dl>
+          <div><dt>Role</dt><dd>{site.role}</dd></div>
+          <div><dt>Focus</dt><dd>Barangay projects, youth, safety, health, and community support</dd></div>
+          <div><dt>Tone</dt><dd>Public-service portfolio, not campaign material</dd></div>
+        </dl>
+      </aside>
+    </section>
+  </main>
+</BaseLayout>

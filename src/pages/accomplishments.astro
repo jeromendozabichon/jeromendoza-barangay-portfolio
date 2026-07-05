@@ -1,0 +1,22 @@
+---
+import PageHero from "../components/PageHero.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { accomplishments, site } from "../data/site";
+---
+
+<BaseLayout title={`Accomplishments | ${site.name}`}>
+  <main>
+    <PageHero eyebrow="Accomplishments" title="Milestones and documented progress" text="Timeline-style page para madaling makita ang mga natapos, na-improve, at na-organize over time." />
+    <section class="section">
+      <div class="timeline">
+        {accomplishments.map((item) => (
+          <article>
+            <span>{item.year}</span>
+            <h2>{item.title}</h2>
+            <p>{item.detail}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
+</BaseLayout>

@@ -1,0 +1,21 @@
+---
+import PageHero from "../components/PageHero.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { gallery, site } from "../data/site";
+---
+
+<BaseLayout title={`Gallery | ${site.name}`}>
+  <main>
+    <PageHero eyebrow="Gallery" title="Community moments and activity snapshots" text="Lightweight placeholder grid muna. Real compressed WebP photos can be added later for better mobile loading." />
+    <section class="section">
+      <div class="gallery-grid">
+        {gallery.map((item, index) => (
+          <figure>
+            <div class="photo-tile"><span>{String(index + 1).padStart(2, "0")}</span></div>
+            <figcaption>{item}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  </main>
+</BaseLayout>

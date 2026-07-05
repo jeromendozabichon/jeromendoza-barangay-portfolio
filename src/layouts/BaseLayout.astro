@@ -1,0 +1,84 @@
+---
+import "../styles/global.css";
+import LogoMark from "../components/LogoMark.astro";
+import { site } from "../data/site";
+
+const {
+  title = site.name,
+  description = site.description
+} = Astro.props;
+
+const nav = [
+  { href: "/", label: "Home" },
+  { href: "/profile", label: "Profile" },
+  { href: "/projects", label: "Projects" },
+  { href: "/accomplishments", label: "Accomplishments" },
+  { href: "/interests", label: "Interests" },
+  { href: "/gallery", label: "Gallery" },
+  { href: "/contact", label: "Contact" }
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <script is:inline>
+      (() => {
+        const savedTheme = localStorage.getItem("theme");
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const theme = savedTheme || (prefersDark ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label={`${site.name} home`}>
+        <LogoMark />
+        <span>
+          <strong>{site.name}</strong>
+          <small>{site.role}</small>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        {nav.map((item) => (
+          <a class={Astro.url.pathname === item.href || Astro.url.pathname === `${item.href}/` ? "active" : ""} href={item.href}>
+            {item.label}
+          </a>
+        ))}
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch color mode" data-theme-toggle>
+        <span class="theme-toggle-icon" aria-hidden="true"></span>
+        <span class="theme-toggle-text">Mode</span>
+      </button>
+    </header>
+    <slot />
+    <footer class="site-footer">
+      <p>{site.name} · {site.role}</p>
+      <p>Public-service portfolio. Placeholder content for initial build.</p>
+    </footer>
+    <script is:inline>
+      (() => {
+        const button = document.querySelector("[data-theme-toggle]");
+        if (!button) return;
+
+        const setTheme = (theme) => {
+          document.documentElement.dataset.theme = theme;
+          localStorage.setItem("theme", theme);
+          button.setAttribute("aria-label", `Switch to ${theme === "dark" ? "light" : "dark"} mode`);
+        };
+
+        setTheme(document.documentElement.dataset.theme || "light");
+
+        button.addEventListener("click", () => {
+          setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+        });
+      })();
+    </script>
+  </body>
+</html>
